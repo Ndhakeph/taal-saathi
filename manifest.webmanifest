@@ -1,0 +1,16 @@
+{
+  "name": "Taal Saathi · Tabla & tanpura for riyaz",
+  "short_name": "Taal Saathi",
+  "description": "Free tabla and tanpura for riyaz: 14 taals, tuned to your Sa and raga, with laya journeys and a clap trainer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#121222",
+  "theme_color": "#121222",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

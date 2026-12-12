@@ -1,0 +1,1801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Taal Saathi: free tabla and tanpura for riyaz. Real tabla in 14 taals, tuned to your Sa and raga, with laya journeys, foot-pedal control and a clap trainer. Works offline.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#121222">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Taal Saathi · Tabla & tanpura for riyaz</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #121222;
+    --card: #1a1a30;
+    --card-deep: #161627;
+    --edge: #323149;
+    --edge-soft: #2a2940;
+    --text: #f8efde;
+    --muted: #b6b2cb;
+    --subtle: #9b97b5;
+    --gold: #f3be68;
+    --gold-dim: #cb9c60;
+    --saffron: #ffc77b;
+    --green: #9ed8b1;
+    --rose: #f3a3a5;
+    --violet: #b6a8ed;
+    --serif: Georgia, 'Times New Roman', serif;
+    --dev: 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Noto Sans Devanagari', 'Lohit Devanagari', Mangal, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-width: 0; background: radial-gradient(ellipse at 16% 0%, #20203a 0, transparent 42rem), var(--bg); color: var(--text); }
+  button, select, input { font: inherit; }
+  button, select { min-height: 44px; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  button, select { -webkit-tap-highlight-color: transparent; }
+  button { touch-action: manipulation; }
+  svg { display: block; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1180px, calc(100% - 72px)); margin-inline: auto; }
+  .masthead { border-bottom: 1px solid var(--edge-soft); background: #151526b3; }
+  .topbar { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 12px; line-height: 1; }
+  .brand-mark { display: grid; place-items: center; width: 41px; height: 41px; border: 1px solid #745a47; border-radius: 12px; background: #33283a; color: var(--gold); }
+  .brand-name { font: 600 25px/1 var(--serif); letter-spacing: -.035em; }
+  .guide-toggle, .quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--edge); background: #232238; border-radius: 9px; font-size: .83rem; font-weight: 650; padding: 0 13px; }
+  .guide-toggle:hover, .quiet:hover, .step:hover { background: #302d48; }
+  .question { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 1px solid #957958; border-radius: 50%; color: var(--gold); font-size: .69rem; }
+  main { padding-top: 35px; }
+  .intro { margin-bottom: 23px; }
+  h1, h2, p { margin: 0; }
+  h1 { font: 500 clamp(2.15rem, 4.1vw, 3.35rem)/1 var(--serif); letter-spacing: -.055em; }
+  .intro p { margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+  .studio { display: grid; gap: 16px; }
+  .card { border: 1px solid var(--edge); border-radius: 17px; background: var(--card); box-shadow: 0 12px 30px #0c0b1729; min-width: 0; }
+  .cycle-card { position: relative; overflow: hidden; display: flex; flex-direction: column; background: radial-gradient(ellipse at 48% 52%, #2b2541 0%, #211e36 47%, #1b1a30 77%); }
+  .cycle-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 23px 25px 0; z-index: 1; }
+  .cycle-header h2 { font: 500 clamp(1.8rem, 4vw, 2.65rem)/1 var(--serif); letter-spacing: -.055em; }
+  .cycle-header p { margin-top: 7px; color: var(--muted); font-size: .81rem; }
+  .cycle-number { flex: none; border: 1px solid #4c3c52; border-radius: 7px; background: #2c243c; padding: 7px 9px; color: var(--gold); font-size: .66rem; font-weight: 750; letter-spacing: .13em; font-variant-numeric: tabular-nums; }
+  .diagram { flex: 1; min-height: 0; display: grid; place-items: center; padding-inline: 10px; }
+  .diagram svg { width: min(100%, 452px); height: auto; overflow: visible; }
+  .staff, .orbit, .center-edge, .bloom, .boundary, .vibhag, .node-halo, .head-track { fill: none; }
+  .staff { stroke: #6d5569; stroke-width: 1; opacity: .38; }
+  .orbit { stroke: #8b6881; stroke-width: 1; opacity: .44; stroke-dasharray: 1 4; }
+  .head-track { stroke: #8b657b; stroke-width: .7; opacity: .25; }
+  .boundary { stroke: #987589; stroke-width: 1; opacity: .35; }
+  .vibhag { stroke-width: 2.3; stroke-linecap: round; }
+  .center-edge { stroke: #785d78; stroke-width: 1; }
+  .bloom { stroke: #eeb96e; stroke-width: 1.5; opacity: 0; }
+  .bloom.flash { animation: bloom .58s ease-out; }
+  @keyframes bloom { 0% { opacity: .85; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.18); } }
+  #samFlash { transform-origin: 240px 240px; }
+  .node-halo { stroke: var(--gold); stroke-width: 1; opacity: 0; }
+  .matra.is-current .node-halo { opacity: .85; }
+  .diagram.is-playing .matra.is-current .node-halo { animation: beat .5s ease-out; }
+  @keyframes beat { from { stroke-width: 4; opacity: 1; } to { stroke-width: 1; opacity: .85; } }
+  .diagram .matra.score-good .node-halo, .diagram .matra.score-timing .node-halo, .diagram .matra.score-bad .node-halo { opacity: 1; stroke-width: 5; animation: score-ring .3s ease-out; }
+  .diagram .matra.score-good .node-halo { stroke: var(--green); }
+  .diagram .matra.score-timing .node-halo { stroke: var(--gold); }
+  .diagram .matra.score-bad .node-halo { stroke: var(--rose); }
+  @keyframes score-ring { from { stroke-width: 7; opacity: 1; } to { stroke-width: 1; opacity: .72; } }
+  .node-dot { fill: #7d718f; }
+  .node-tali { fill: #33283f; stroke: #cc9e68; stroke-width: 1; }
+  .node-khali { fill: #211d34; stroke: #c1b5df; stroke-width: 1.4; }
+  .node-sam { fill: var(--gold); stroke: #ffe0a1; }
+  .matra.is-current .node-dot { fill: var(--gold); }
+  .node-sign { fill: var(--gold); font-size: 8.5px; font-weight: 760; }
+  .node-sign.dark { fill: #2b1b20; }
+  .bol { fill: #f0e5e4; font-size: 13.5px; font-weight: 650; }
+  .bol-dev { fill: #bcb0cd; font: 12px var(--dev); }
+  .matra.is-current .bol, .matra.is-current .bol-dev { fill: var(--gold); }
+  .matra-index { fill: #a99ab6; text-anchor: middle; font-size: 9px; font-weight: 600; }
+  .center-caption { fill: #ddac70; font-size: 11px; font-weight: 760; letter-spacing: 2.2px; }
+  .center-bol { fill: #fff0d5; font: 55px/1 var(--serif); letter-spacing: -2px; }
+  .center-dev { fill: #eebc82; font: 30px var(--dev); }
+  .center-rule { stroke: #785e71; stroke-width: 1; }
+  .center-gesture { fill: #c8b8d1; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+  .playhead { fill: #ffc675; filter: url(#headGlow); }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 21px; padding: 15px 11px; margin: 0; border-top: 1px solid #44364d; color: #c9bfd6; list-style: none; font-size: .74rem; }
+  .legend li { display: flex; align-items: center; gap: 7px; }
+  .legend-symbol { width: 17px; height: 17px; display: grid; place-items: center; border: 1px solid var(--gold-dim); border-radius: 50%; color: var(--gold); font-size: .57rem; font-weight: 800; }
+  .legend-symbol.sam { background: var(--gold); color: #301d24; }
+  .legend-symbol.khali { border-color: #c1b5df; }
+  .side { display: grid; gap: 16px; align-content: start; }
+  .controls, .practice { padding: 19px; }
+  .card h2.section-title { font: 600 1.42rem/1.1 var(--serif); letter-spacing: -.03em; }
+  .controls h2 { margin-bottom: 15px; }
+  .field-label { display: block; color: var(--muted); font-size: .75rem; font-weight: 710; margin-bottom: 6px; }
+  .select-wrap { position: relative; }
+  .select-wrap select { width: 100%; appearance: none; border: 1px solid #3a3955; border-radius: 8px; padding: 0 31px 0 11px; background: var(--card-deep); font-size: .86rem; font-weight: 650; }
+  .select-wrap > svg { position: absolute; pointer-events: none; right: 11px; top: 50%; transform: translateY(-50%); color: var(--gold); }
+  .control-block { margin-bottom: 12px; }
+  .tempo-heading, .tempo-line, .sound-row, .section-head { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+  .tempo-heading .field-label { margin: 0; }
+  .tempo-value { color: var(--text); font-size: .85rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+  .tempo-value span { color: var(--subtle); font-size: .66rem; font-weight: 700; }
+  .laya { color: var(--gold); background: #33283a; border-radius: 5px; padding: 3px 6px; font-size: .64rem; font-weight: 720; }
+  .tempo-line { margin-top: 4px; }
+  .step { flex: 0 0 44px; background: #25243a; border: 1px solid #3a3953; border-radius: 8px; font-size: 1.15rem; line-height: 1; }
+  input[type=range] { --fill: 20%; display: block; width: 100%; min-width: 0; margin: 0; min-height: 44px; cursor: pointer; background: transparent; appearance: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 8px; background: linear-gradient(90deg, var(--gold) var(--fill), #47435f var(--fill)); }
+  input[type=range]::-moz-range-track { height: 4px; border-radius: 8px; background: linear-gradient(90deg, var(--gold) var(--fill), #47435f var(--fill)); }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; margin-top: -5.5px; border: 1px solid #ffe1ab; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #f3be6822; }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border: 1px solid #ffe1ab; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #f3be6822; }
+  fieldset { min-width: 0; margin: 0 0 12px; padding: 0; border: 0; }
+  legend { padding: 0; }
+  .segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; background: var(--card-deep); border: 1px solid #35344d; border-radius: 9px; padding: 3px; }
+  .segments button { padding: 0 2px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: .72rem; font-weight: 640; white-space: nowrap; }
+  .segments button:hover { color: var(--text); }
+  .segments button[aria-pressed=true] { border-color: #624b59; background: #3b2d43; color: var(--gold); }
+  .segments strong { padding-right: 2px; font-size: .76rem; }
+  .settings { display: grid; grid-template-columns: minmax(82px, .68fr) minmax(0, 1.32fr); gap: 9px; margin-bottom: 12px; }
+  .switch { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 7px; padding: 0 10px; border: 1px solid #3a3955; border-radius: 8px; background: var(--card-deep); color: var(--muted); font-size: .79rem; font-weight: 670; }
+  .switch-track { flex: 0 0 30px; height: 17px; border-radius: 20px; border: 1px solid #67617e; background: #35324c; display: flex; align-items: center; padding: 2px; }
+  .switch-track::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #b4adca; transition: transform .15s; }
+  .switch[aria-checked=true] { color: var(--gold); }
+  .switch[aria-checked=true] .switch-track { border-color: #c49661; background: #5b4145; }
+  .switch[aria-checked=true] .switch-track::after { background: var(--gold); transform: translateX(12px); }
+  .sound-row { margin-top: -2px; margin-bottom: 6px; }
+  .sound-row .field-label { display: flex; align-items: center; gap: 6px; margin: 0; }
+  .sound-row input { flex: 1 1 75px; }
+  .sound-row output { min-width: 33px; color: var(--subtle); font-size: .69rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .primary, .clap { position: relative; width: 100%; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 9px; font-weight: 780; }
+  .primary { border: 1px solid #ffd18e; color: #271b26; background: linear-gradient(105deg, #f6c779, #ffb65e); box-shadow: 0 3px 14px #0002; min-height: 48px; font-size: .89rem; }
+  .primary:hover { background: #ffcf8b; }
+  kbd { display: inline-grid; place-items: center; min-height: 21px; padding: 0 5px; border: 1px solid #57516d; border-radius: 4px; color: var(--muted); font: 650 .66rem system-ui, sans-serif; white-space: nowrap; }
+  .primary kbd, .clap kbd { position: absolute; right: 10px; }
+  .primary kbd { border-color: #9c6a4777; color: #50332f; background: #905a3916; }
+  .transport-note { margin: 9px 0 0; color: var(--gold); font-size: .76rem; line-height: 1.45; }
+  .practice { background: linear-gradient(126deg, #262039, #1c1b31 70%); }
+  .practice .section-head { margin-bottom: 5px; }
+  .practice p { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+  .practice-actions { display: grid; gap: 9px; }
+  .practice-actions .clap { margin-top: 0; }
+  .clap { min-height: 53px; margin-top: 11px; border: 1px solid #967051; background: #392a40; color: #ffd293; font-size: .92rem; touch-action: manipulation; }
+  .clap:hover, .clap:active { background: #51384b; }
+  .clap kbd { border-color: #795966; color: #d8bed0; }
+  .clap-guide { margin-top: 7px !important; color: var(--subtle) !important; font-size: .72rem !important; line-height: 1.35 !important; }
+  .compact-live { display: none; }
+  .feedback-card { margin-top: 16px; background: #1b1a30; padding: 19px; }
+  .feedback-card .section-head { align-items: flex-start; margin-bottom: 13px; }
+  .feedback-card .quiet { margin-top: -3px; }
+  .feedback-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .metric, .chart { background: var(--card-deep); border: 1px solid var(--edge-soft); border-radius: 10px; padding: 12px; }
+  .practice-result { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 9px; min-height: 24px; margin-top: 10px; font-size: .83rem; }
+  .metric-label, .chart-title { display: block; color: var(--muted); font-size: .72rem; font-weight: 680; }
+  .metric-value { display: block; margin-top: 5px; font: 500 1.65rem/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+  #feedbackDetail { display: block; color: var(--subtle); font-size: .73rem; line-height: 1.3; }
+  #feedbackValue[data-tone=good] { color: var(--green); }
+  #feedbackValue[data-tone=timing] { color: var(--gold); }
+  #feedbackValue[data-tone=bad] { color: var(--rose); }
+  .chart-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 12px; }
+  .chart-top p { color: var(--subtle); font-size: .72rem; }
+  .chart-main { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+  .chart-scale { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; color: var(--subtle); font-size: .59rem; line-height: 1; }
+  .timing-slots { list-style: none; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); flex: 1; gap: 4px; height: 42px; padding: 0; margin: 0; }
+  .timing-slots li { position: relative; border-radius: 3px; background: #222039; }
+  .timing-slots li::before { content: ''; position: absolute; inset: 50% 0 auto; border-top: 1px solid #625675; }
+  .timing-slots i { position: absolute; inset-inline: 18%; border-radius: 3px; background: var(--gold); height: var(--length); bottom: var(--bottom); }
+  .timing-slots i[data-tone=good] { background: var(--green); }
+  .timing-slots i[data-tone=bad] { background: var(--rose); }
+  .footer { min-height: 70px; margin-top: 14px; padding-block: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; color: var(--subtle); font-size: .72rem; }
+  .keys { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+  dialog { width: min(490px, calc(100% - 28px)); padding: 23px; border: 1px solid #514359; border-radius: 15px; background: #211e35; box-shadow: 0 18px 65px #090812ad; color: var(--text); }
+  dialog::backdrop { background: #0a0916bd; }
+  dialog h2 { font: 500 1.75rem var(--serif); }
+  dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 15px; margin: 17px 0 7px; font-size: .87rem; line-height: 1.45; }
+  dialog dt { font-weight: 740; color: var(--gold); }
+  dialog dd { color: var(--muted); margin: 0; }
+  .hint { margin: 6px 0 0; color: var(--subtle); font-size: .72rem; line-height: 1.4; }
+  .journey-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .8rem; }
+  .journey-row input, .preset-save input { background: var(--card-deep); color: var(--text); border: 1px solid #3a3955; border-radius: 8px; padding: 0 9px; min-height: 40px; }
+  .journey-row input { width: 66px; }
+  .journey-row input { width: 58px; }
+  .journey-row .quiet { flex: 1 0 100%; }
+  .quiet.wide { width: 100%; }
+  .presets { margin-top: 4px; }
+  .preset-save { display: flex; gap: 8px; margin-top: 6px; }
+  .preset-save input { flex: 1; min-width: 0; }
+  .preset-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .preset-list li { display: flex; align-items: center; border: 1px solid var(--edge); border-radius: 999px; background: #211f37; }
+  .preset-list li.empty { border: 0; background: none; color: var(--subtle); font-size: .72rem; }
+  .preset-list button { min-height: 34px; background: none; border: 0; color: #d8cfe4; font-size: .74rem; font-weight: 650; padding: 0 10px; }
+  .preset-list .del { color: var(--subtle); padding: 0 10px 0 2px; }
+  .tuning { margin-top: 16px; padding: 19px; }
+  .tuning .section-title { margin-bottom: 12px; }
+  .tuning-cols { display: grid; gap: 4px 26px; }
+  .diagram .matra { cursor: pointer; }
+  .diagram .matra:focus { outline: none; }
+  .diagram .matra:focus-visible .node-halo { opacity: 1; stroke: var(--violet); stroke-width: 2; }
+  .diagram .matra.acc-strong .node-halo { opacity: 1; stroke: var(--saffron); stroke-width: 3; }
+  .diagram .matra.acc-soft { opacity: .42; }
+  .story { margin-top: 16px; padding: 22px 19px; }
+  .story-kicker { color: var(--gold); font-size: .68rem; font-weight: 760; letter-spacing: .14em; text-transform: uppercase; }
+  .story h2 { margin-top: 6px; font: 500 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--serif); letter-spacing: -.04em; }
+  .story-grid { display: grid; gap: 12px; margin-top: 16px; }
+  .story-grid article { background: var(--card-deep); border: 1px solid var(--edge-soft); border-radius: 12px; padding: 15px 16px; }
+  .story-grid h3 { margin: 0 0 6px; font: 600 1.05rem/1.25 var(--serif); color: var(--text); }
+  .story-grid p { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+  .story-grid .pune { border-color: #6a5146; background: linear-gradient(135deg, #2a2131, #1c1a2f 75%); }
+  .story-grid .pune h3 { color: var(--gold); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .facts li { border: 1px solid #3f3856; border-radius: 999px; padding: 6px 11px; color: #d8cfe4; font-size: .74rem; font-weight: 620; background: #211f37; }
+  @media (min-width: 600px) {
+    .controls, .practice, .feedback-card, .story { padding-inline: 23px; }
+  }
+  @media (min-width: 900px) {
+    main { padding-top: 20px; }
+    .intro { margin-bottom: 12px; }
+    .intro p { margin-top: 6px; line-height: 1.35; }
+    .studio { grid-template-columns: minmax(0, 1fr) minmax(330px, 365px); gap: 18px; align-items: start; }
+    .cycle-card { align-self: start; }
+    .cycle-header { padding-top: 18px; }
+    .diagram { flex: 0 0 auto; padding: 0 10px 4px; }
+    .legend { padding-block: 11px; }
+    .practice { padding: 16px 19px; }
+    .practice-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .practice-actions .primary, .practice-actions .clap { min-height: 48px; margin-top: 0; }
+    .practice-actions kbd { position: static; margin-left: 2px; }
+    .clap-guide { margin-top: 6px !important; }
+    .practice-result { min-height: 20px; margin-top: 7px; }
+    .compact-live { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--edge-soft); }
+    .compact-live span { color: var(--muted); font-size: .66rem; font-weight: 680; }
+    .compact-live strong { display: block; margin-bottom: 1px; color: var(--text); font: 500 1.25rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .compact-live p { grid-column: 1 / -1; color: var(--subtle); font-size: .7rem; line-height: 1.3; }
+    .controls { padding: 16px 19px; }
+    .controls h2 { margin-bottom: 10px; }
+    .control-block, fieldset { margin-bottom: 8px; }
+    .settings { margin-bottom: 8px; }
+    .feedback-grid { grid-template-columns: minmax(0, .68fr) minmax(285px, 1fr); }
+    .studio > .cycle-card { grid-column: 1; grid-row: 1; }
+    .studio > .side { grid-column: 2; grid-row: 1 / span 2; }
+    .studio > .tuning { grid-column: 1; grid-row: 2; margin-top: 0; padding-inline: 23px; }
+    .tuning-cols { grid-template-columns: 1fr 1fr; }
+    .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599px) {
+    .wrap { width: calc(100% - 28px); }
+    .topbar { min-height: 65px; }
+    main { padding-top: 23px; }
+    .intro { margin-bottom: 15px; }
+    .cycle-header { padding: 16px 15px 0; }
+    .cycle-header p { font-size: .74rem; }
+    .diagram { padding-inline: 0; }
+    .bol { font-size: 16px; }
+    .bol-dev { font-size: 14px; }
+    .matra-index { font-size: 10px; }
+    .footer { align-items: flex-start; flex-direction: column; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .bloom.flash { opacity: .45; }
+    .diagram .matra.score-good .node-halo, .diagram .matra.score-timing .node-halo, .diagram .matra.score-bad .node-halo { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="13" r="8.1" stroke="currentColor" opacity=".75"/>
+          <circle cx="13" cy="13" r="4" stroke="currentColor" opacity=".6"/>
+          <circle cx="13" cy="13" r="1.45" fill="currentColor"/>
+          <path d="M13 1.5v4m0 15v4M1.5 13h4m15 0h4" stroke="currentColor" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">Taal Saathi</span>
+    </div>
+    <button id="openGuide" class="guide-toggle" type="button" aria-haspopup="dialog" aria-controls="guide">
+      <span class="question" aria-hidden="true">?</span> Practice guide
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Riyaz studio</h1>
+    <p>Real tabla and tanpura for your riyaz, tuned to your Sa and your raga. Clap along to check your laya.</p>
+  </div>
+  <div class="studio">
+    <section class="card cycle-card" aria-labelledby="taalName">
+      <div class="cycle-header">
+        <div>
+          <h2 id="taalName">Teentaal</h2>
+          <p id="cycleMeta">16 matras · 4 vibhags</p>
+        </div>
+        <span id="cycleNumber" class="cycle-number">CYCLE 01</span>
+      </div>
+      <div class="diagram" id="diagram">
+        <svg viewBox="0 0 480 480" role="img" aria-labelledby="cycleTitle cycleDescription">
+          <title id="cycleTitle">Teentaal cycle</title>
+          <desc id="cycleDescription">The cycle starts at the top and moves clockwise.</desc>
+          <defs>
+            <radialGradient id="centerWash">
+              <stop offset="0%" stop-color="#362947"/>
+              <stop offset="100%" stop-color="#271f39"/>
+            </radialGradient>
+            <filter id="headGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle class="orbit" cx="240" cy="240" r="224"/>
+          <circle class="staff" cx="240" cy="240" r="163"/>
+          <circle class="head-track" cx="240" cy="240" r="130"/>
+          <circle class="orbit" cx="240" cy="240" r="115"/>
+          <circle class="center-edge" cx="240" cy="240" r="103" fill="none"/>
+          <circle cx="240" cy="240" r="99" fill="url(#centerWash)" stroke="#4c3b59"/>
+          <circle id="samFlash" class="bloom" cx="240" cy="240" r="110"/>
+          <g id="vibhagArcs"></g>
+          <g id="matraNodes"></g>
+          <circle id="playhead" class="playhead" cx="240" cy="110" r="3.5"/>
+          <g text-anchor="middle">
+            <text id="matraCaption" class="center-caption" x="240" y="193">MATRA 01 / 16</text>
+            <text id="centerBol" class="center-bol" x="240" y="248">Dha</text>
+            <text id="centerDev" class="center-dev" x="240" y="281" lang="hi">धा</text>
+            <path class="center-rule" d="M215 299h17m16 0h17"/>
+            <path fill="#ca996a" d="m240 296 3 3-3 3-3-3z"/>
+            <text id="gesture" class="center-gesture" x="240" y="321">SAM · CLAP</text>
+          </g>
+        </svg>
+      </div>
+      <ul class="legend" aria-label="Cycle signs">
+        <li><span class="legend-symbol sam" aria-hidden="true">X</span> Sam</li>
+        <li><span class="legend-symbol" aria-hidden="true">2</span> Tali · clap</li>
+        <li><span class="legend-symbol khali" aria-hidden="true"></span> Khali · wave</li>
+      </ul>
+    </section>
+    <div class="side">
+      <section class="card practice" aria-labelledby="practiceTitle">
+        <div class="section-head"><h2 class="section-title" id="practiceTitle">Practice</h2></div>
+        <div class="practice-actions">
+          <button id="transport" class="primary" type="button" aria-keyshortcuts="P">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="transportIcon" d="M5 3.5 16 10 5 16.5z"/></svg>
+            <span id="transportLabel">Play</span><kbd aria-hidden="true">P</kbd>
+          </button>
+          <button id="clap" class="clap" type="button" aria-keyshortcuts="Space">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13-.9-3a1.15 1.15 0 0 1 2.2-.72L7.5 12l.6-6.7a1.15 1.15 0 0 1 2.3.08l-.03 4.67 1.4-5.1a1.15 1.15 0 0 1 2.23.53l-.7 4.68 1.45-2.52a1.15 1.15 0 0 1 1.98 1.17l-2.1 4.46 2.08-.72a1.2 1.2 0 0 1 1 2.16l-3.9 3.2c-1.1 1-2.14 1.6-4.03 1.6C6.52 19.5 5.8 16.17 5 13Z"/><path d="M19 5.5 21 4m-1 5 2.5-.4M5 4.5 3.5 3"/></svg>
+            Clap <kbd aria-hidden="true">Space</kbd>
+          </button>
+        </div>
+        <p class="clap-guide">Press Play, clap on X and numbered beats, wave on hollow ones.</p>
+        <div class="practice-result" role="status" aria-atomic="true">
+          <strong id="feedbackValue">Ready</strong>
+          <span id="feedbackDetail">Start playback to practise.</span>
+        </div>
+        <div class="compact-live" aria-label="Live timing summary">
+          <span><strong id="liveAccuracy">—</strong>Accuracy</span>
+          <span><strong id="liveStreak">0</strong>Clean cycles</span>
+          <p id="liveTendency">Your timing average will appear here.</p>
+        </div>
+      </section>
+      <section class="card controls" aria-labelledby="settingsTitle">
+        <h2 class="section-title" id="settingsTitle">Taal &amp; laya</h2>
+        <div class="control-block">
+          <label class="field-label" for="taalPicker">Taal</label>
+          <div class="select-wrap">
+            <select id="taalPicker" aria-keyshortcuts="1 2 3 4 5 6 7 8 9"></select>
+            <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="m1 1 5.5 5L12 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="control-block">
+          <div class="tempo-heading">
+            <label class="field-label" for="tempo">Tempo</label>
+            <span id="laya" class="laya">Madhya</span>
+            <output class="tempo-value" for="tempo"><b id="tempoValue">90</b> <span>BPM</span></output>
+          </div>
+          <div class="tempo-line">
+            <button id="slower" class="step" type="button" aria-label="Decrease tempo by 1 BPM">−</button>
+            <input id="tempo" type="range" min="30" max="300" value="90" aria-keyshortcuts="ArrowLeft ArrowRight">
+            <button id="faster" class="step" type="button" aria-label="Increase tempo by 1 BPM">+</button>
+          </div>
+        </div>
+        <fieldset>
+          <legend class="field-label">Laykari</legend>
+          <div class="segments" id="laykari">
+            <button type="button" data-rate="1" aria-pressed="true"><strong>1×</strong> Thah</button>
+            <button type="button" data-rate="2" aria-pressed="false"><strong>2×</strong> Dugun</button>
+            <button type="button" data-rate="4" aria-pressed="false"><strong>4×</strong> Chaugun</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="field-label">Laya journey</legend>
+          <div class="journey-row">
+            <label>to <input id="journeyTarget" type="number" min="30" max="300" value="160" inputmode="numeric" aria-label="Target tempo in BPM"> BPM</label>
+            <label>over <input id="journeyCycles" type="number" min="1" max="64" value="8" inputmode="numeric" aria-label="Number of cycles"> cycles</label>
+            <button id="journeyToggle" type="button" class="quiet">Start</button>
+          </div>
+          <p id="journeyStatus" class="hint" role="status">Tempo rises step by step, always changing on sam.</p>
+        </fieldset>
+        <div class="settings">
+          <div>
+            <span class="field-label" id="countInLabel">Count-in</span>
+            <button id="countIn" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="countInLabel">
+              <span id="countInValue" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="hint">One cycle of soft ticks, then the tabla enters on sam.</p>
+        </div>
+        <div class="sound-row">
+          <label class="field-label" for="volume">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+            Volume
+          </label>
+          <input id="volume" type="range" min="0" max="100" value="72">
+          <output id="volumeValue" for="volume">72%</output>
+        </div>
+        <p id="transportNote" class="transport-note" role="status" hidden></p>
+      </section>
+    </div>
+    <section class="card tuning" aria-labelledby="tuningTitle">
+      <h2 class="section-title" id="tuningTitle">Raga &amp; tuning</h2>
+      <div class="tuning-cols">
+      <div>
+      <div class="control-block">
+        <label class="field-label" for="ragaPicker">Raga</label>
+        <div class="select-wrap">
+          <select id="ragaPicker"></select>
+          <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="m1 1 5.5 5L12 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p id="ragaNotes" class="hint"></p>
+      </div>
+      <div class="settings">
+        <div>
+          <label class="field-label" for="pitch">Sa</label>
+          <div class="select-wrap">
+            <select id="pitch"></select>
+            <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="m1 1 5.5 5L12 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Your instrument</span>
+          <button id="matchSa" type="button" class="quiet wide">Match my Sa</button>
+        </div>
+      </div>
+      <div class="sound-row">
+        <label class="field-label" for="cents">Fine tune</label>
+        <input id="cents" type="range" min="-50" max="50" value="0">
+        <output id="centsValue" for="cents">0¢</output>
+      </div>
+      <p id="matchStatus" class="hint" role="status">Play Sa on your instrument and the tabla and tanpura follow it.</p>
+      </div>
+      <div>
+      <div class="settings">
+        <div>
+          <span class="field-label" id="tanpuraLabel">Tanpura</span>
+          <button id="drone" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="tanpuraLabel">
+            <span id="droneValue" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div>
+          <label class="field-label" for="tanpuraString">First string</label>
+          <div class="select-wrap">
+            <select id="tanpuraString"></select>
+            <svg width="13" height="8" viewBox="0 0 13 8" aria-hidden="true"><path d="m1 1 5.5 5L12 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="sound-row">
+        <label class="field-label" for="tanpuraVol">Tanpura level</label>
+        <input id="tanpuraVol" type="range" min="0" max="100" value="60">
+        <output id="tanpuraVolValue" for="tanpuraVol">60%</output>
+      </div>
+      <div class="presets">
+        <span class="field-label">Presets</span>
+        <div class="preset-save">
+          <input id="presetName" type="text" maxlength="40" placeholder="e.g. Yaman · Teentaal" aria-label="Preset name">
+          <button id="savePreset" type="button" class="quiet">Save</button>
+        </div>
+        <ul id="presetList" class="preset-list" aria-label="Saved presets"></ul>
+      </div>
+      </div>
+      </div>
+    </section>
+  </div>
+  <section class="card feedback-card" aria-labelledby="feedbackTitle">
+    <div class="section-head">
+      <h2 class="section-title" id="feedbackTitle">Timing feedback</h2>
+      <button id="reset" type="button" class="quiet" aria-label="Reset practice score">Reset</button>
+    </div>
+    <div class="feedback-grid">
+      <div class="metrics">
+        <div class="metric"><span class="metric-label" title="On-time claps divided by scored claps, missed tali and extra claps">Accuracy</span><output id="accuracy" class="metric-value" aria-label="Accuracy" aria-live="off">—</output></div>
+        <div class="metric"><span class="metric-label">Clean cycles</span><output id="streak" class="metric-value" aria-label="Clean cycle streak" aria-live="off">0</output></div>
+      </div>
+      <div class="chart">
+        <div class="chart-top"><strong class="chart-title">Last 16 claps</strong><p id="tendency">Your timing average will appear here.</p></div>
+        <div class="chart-main">
+          <div class="chart-scale" aria-hidden="true"><span>Late</span><span>0</span><span>Early</span></div>
+          <ol id="timingStrip" class="timing-slots" aria-label="Clap timing, oldest first"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card story" aria-labelledby="storyTitle">
+    <span class="story-kicker">Built in Pune, for daily riyaz</span>
+    <h2 id="storyTitle">Why Taal Saathi</h2>
+    <div class="story-grid">
+      <article>
+        <h3>A tabla that comes to your riyaz</h3>
+        <p>Most musicians practise without a tabla player. Taal Saathi plays real recorded tabla strokes in 14 taals, tuned to your Sa, with a tanpura that tunes its first string to your raga.</p>
+      </article>
+      <article>
+        <h3>Laya that moves like a performance</h3>
+        <p>Set a laya journey and the tempo rises from vilambit towards drut a little every cycle, always changing on sam, the way a tabla player follows a soloist. A foot pedal keeps your hands on the instrument.</p>
+      </article>
+      <article>
+        <h3>Taal lives in the hands</h3>
+        <p>For students, the clap trainer scores every clap against the audio clock to the millisecond: clap on tali, wave on khali, and see whether you rush or drag.</p>
+      </article>
+      <article class="pune">
+        <h3>Why Pune</h3>
+        <p>Pune has hosted the Sawai Gandharva Bhimsen Festival every year since 1953, begun by Pt. Bhimsen Joshi in memory of his guru, Sawai Gandharva. Taal Saathi started here, at Codex Community Live, for the musicians who keep practising between festivals.</p>
+      </article>
+    </div>
+    <ul class="facts" aria-label="What is inside">
+      <li>14 taals, 6 to 16 matras</li>
+      <li>Real tabla, tuned to your Sa</li>
+      <li>Raga-aware tanpura, 53 ragas</li>
+      <li>Laya journey and count-in</li>
+      <li>Foot pedal: Page Down plays, Page Up speeds up</li>
+      <li>Free · works offline · no sign-in</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap footer">
+  <span>Tabla recordings from <a href="https://github.com/oormicreations/naad" rel="noopener">Naad</a> (MIT) · <a href="https://github.com/Ndhakeph/taal-saathi" rel="noopener">Open source</a> · Started at Codex Community Live, Pune</span>
+  <span class="keys" aria-label="Other keyboard shortcuts"><kbd>PgDn</kbd> Play <kbd>PgUp</kbd> +5 <kbd>←</kbd><kbd>→</kbd> Tempo <kbd>1–9</kbd> Taal</span>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="section-head">
+    <h2 id="guideTitle">Practice guide</h2>
+    <button id="closeGuide" class="quiet" type="button">Close</button>
+  </div>
+  <dl>
+    <dt>Sam</dt><dd>The first matra, where the taal returns. In Rupak, wave on sam.</dd>
+    <dt>Khali</dt><dd>A hollow sign. Wave your hand at the start of this vibhag.</dd>
+    <dt>Tali</dt><dd>A clap at sam or a numbered start of a vibhag.</dd>
+    <dt>Vibhag</dt><dd>A group of matras, drawn as an arc around the cycle.</dd>
+    <dt>Theka</dt><dd>The pattern of tabla bols that identifies a taal.</dd>
+    <dt>Laykari</dt><dd>Play the whole theka two or four times as densely (dugun, chaugun) while your claps keep the same pulse.</dd>
+    <dt>Accents</dt><dd>Tap any matra on the circle to emphasise it; tap again to soften it, a third time to reset.</dd>
+    <dt>Journey</dt><dd>Raises the tempo a step every cycle until it reaches your target, always on sam.</dd>
+    <dt>Pedal</dt><dd>A Bluetooth page-turner pedal works: Page Down plays or pauses, Page Up adds 5 BPM.</dd>
+    <dt>Match Sa</dt><dd>Play your Sa for three seconds; the tabla and tanpura tune to it, cents included.</dd>
+  </dl>
+</dialog>
+<script>
+'use strict';
+
+// ---- Taal Saathi data: taals (thekas verified against references) and ragas (tanpura first string) ----
+const syllableDev = {
+  Dha: 'धा', Dhin: 'धिं', Tin: 'तिं', Ta: 'ता', Dhi: 'धि', Na: 'ना', Ge: 'गे', Ti: 'ति', Ka: 'क', Tu: 'तू',
+  Kat: 'कत्', Din: 'दिं', Ga: 'ग', '-': 'ऽ', DhaGe: 'धागे', TiRaKiTa: 'तिरकिट', KiTa: 'किट', TiTa: 'तिट',
+  KaTa: 'कत', GaDi: 'गदि', GeNa: 'गेन', '-Dha': 'ऽधा', '-Ta': 'ऽता'
+};
+const bols = syllableDev;
+
+const taalSource = [
+  { name: 'Teentaal', matras: 16, theka: 'Dha Dhin Dhin Dha | Dha Dhin Dhin Dha | Dha Tin Tin Ta | Ta Dhin Dhin Dha', signs: 'X 2 0 3' },
+  { name: 'Ektaal', matras: 12, theka: 'Dhin Dhin | DhaGe TiRaKiTa | Tu Na | Kat Ta | DhaGe TiRaKiTa | Dhi Na', signs: 'X 0 2 0 3 4' },
+  { name: 'Jhaptaal', matras: 10, theka: 'Dhi Na | Dhi Dhi Na | Ti Na | Dhi Dhi Na', signs: 'X 2 0 3' },
+  { name: 'Rupak', matras: 7, theka: 'Tin Tin Na | Dhi Na | Dhi Na', signs: '0 1 2' },
+  { name: 'Aada Chautaal', matras: 14, theka: 'Dhin TiRaKiTa | Dhi Na | Tu Na | Kat Ta | TiRaKiTa Dhi | Na Dhi | Dhi Na', signs: 'X 2 0 3 0 4 0' },
+  { name: 'Keherwa', matras: 8, theka: 'Dha Ge Na Ti | Na Ka Dhi Na', signs: 'X 0' },
+  { name: 'Dadra', matras: 6, theka: 'Dha Dhi Na | Dha Ti Na', signs: 'X 0' },
+  { name: 'Jhoomra', matras: 14, theka: 'Dhin -Dha TiRaKiTa | Dhin Dhin DhaGe TiRaKiTa | Tin -Ta TiRaKiTa | Dhin Dhin DhaGe TiRaKiTa', signs: 'X 2 0 3' },
+  { name: 'Tilwada', matras: 16, theka: 'Dha TiRaKiTa Dhin Dhin | Dha Dha Tin Tin | Ta TiRaKiTa Dhin Dhin | Dha Dha Dhin Dhin', signs: 'X 2 0 3' },
+  { name: 'Deepchandi', matras: 14, theka: 'Dha Dhin - | Dha Dha Tin - | Ta Tin - | Dha Dha Dhin -', signs: 'X 2 0 3' },
+  { name: 'Dhamar', matras: 14, theka: 'Ka Dhi Ta Dhi Ta | Dha - | Ga Ti Ta | Ti Ta Ta -', signs: 'X 2 0 3' },
+  { name: 'Chautaal', matras: 12, theka: 'Dha Dha | Din Ta | KiTa Dha | Din Ta | TiTa KaTa | GaDi GeNa', signs: 'X 0 2 0 3 4' },
+  { name: 'Sooltaal', matras: 10, theka: 'Dha Dha | Din Ta | KiTa Dha | TiTa KaTa | GaDi GeNa', signs: 'X 0 2 3 0' },
+  { name: 'Tevra', matras: 7, theka: 'Dha Din Ta | TiTa KaTa | GaDi GeNa', signs: 'X 2 3' }
+];
+
+// First string of the tanpura. Ratios are relative to the middle Sa string.
+const tanpuraStrings = [
+  { id: 'Pa', label: 'Pa (mandra)', ratio: .75 },
+  { id: 'Ma', label: 'Ma (mandra)', ratio: 2 ** (5 / 12) / 2 },
+  { id: 'Ni', label: 'Ni (shuddha)', ratio: 2 ** (11 / 12) / 2 },
+  { id: 'ni', label: 'ni (komal)', ratio: 2 ** (10 / 12) / 2 },
+  { id: 'Dha', label: 'Dha (shuddha)', ratio: 2 ** (9 / 12) / 2 }
+];
+
+// Swaras: komal in lower case, tivra Ma as M'. First string per common practice.
+const ragas = [
+  ['Yaman', "S R G M' P D N", 'Pa'], ['Bhupali', 'S R G P D', 'Pa'], ['Bhairav', 'S r G m P d N', 'Pa'],
+  ['Bhairavi', 'S r g m P d n', 'Pa'], ['Ahir Bhairav', 'S r G m P D n', 'Pa'], ['Kafi', 'S R g m P D n', 'Pa'],
+  ['Khamaj', 'S R G m P D n N', 'Pa'], ['Bilawal', 'S R G m P D N', 'Pa'], ['Desh', 'S R G m P D n N', 'Pa'],
+  ['Bihag', "S R G m M' P D N", 'Pa'], ['Maru Bihag', "S R G m M' P D N", 'Pa'], ['Kedar', "S R G m M' P D N", 'Pa'],
+  ['Kamod', "S R G m M' P D N", 'Pa'], ['Chhayanat', "S R G m M' P D N", 'Pa'], ['Hameer', "S R G m M' P D N", 'Pa'],
+  ['Shuddh Sarang', "S R m M' P D N", 'Pa'], ['Brindabani Sarang', 'S R m P n N', 'Pa'], ['Megh', 'S R m P n', 'Pa'],
+  ['Miyan ki Malhar', 'S R g m P D n N', 'Pa'], ['Darbari Kanada', 'S R g m P d n', 'Pa'], ['Jaunpuri', 'S R g m P d n', 'Pa'],
+  ['Bhimpalasi', 'S R g m P D n', 'Pa'], ['Patdeep', 'S R g m P D N', 'Pa'], ['Kirwani', 'S R g m P d N', 'Pa'],
+  ['Charukeshi', 'S R G m P d n', 'Pa'], ['Jhinjhoti', 'S R G m P D n', 'Pa'], ['Tilak Kamod', 'S R G m P D N', 'Pa'],
+  ['Tilang', 'S G m P n N', 'Pa'], ['Jog', 'S G g m P n', 'Pa'], ['Durga', 'S R m P D', 'Pa'],
+  ['Hamsadhwani', 'S R G P N', 'Pa'], ['Shankara', 'S G P D N', 'Pa'], ['Deshkar', 'S R G P D', 'Pa'],
+  ['Shivranjani', 'S R g P D', 'Pa'], ['Kalavati', 'S G P D n', 'Pa'], ['Madhuvanti', "S R g M' P D N", 'Pa'],
+  ['Multani', "S r g M' P d N", 'Pa'], ['Miyan ki Todi', "S r g M' P d N", 'Pa'], ['Puriya Dhanashree', "S r G M' P d N", 'Pa'],
+  ['Shree', "S r G M' P d N", 'Pa'], ['Puriya Kalyan', "S r G M' P D N", 'Pa'], ['Bairagi', 'S r m P n', 'Pa'],
+  ['Gunkali', 'S r m P d', 'Pa'], ['Malkauns', 'S g m d n', 'Ma'], ['Chandrakauns', 'S g m d N', 'Ma'],
+  ['Bageshree', 'S R g m P D n', 'Ma'], ['Rageshree', 'S R G m D n N', 'Ma'], ['Abhogi', 'S R g m D', 'Ma'],
+  ['Lalit', "S r G m M' d N", 'Ma'], ['Marwa', "S r G M' D N", 'Ni'], ['Puriya', "S r G M' D N", 'Ni'],
+  ['Sohini', "S r G M' D N", 'Ni'], ['Hindol', "S G M' D N", 'Dha']
+].map(([name, notes, string]) => ({ name, notes, string }));
+
+const taals = taalSource.map(taal => {
+  const matras = [];
+  const signs = taal.signs.split(' ');
+  const vibhags = taal.theka.split(' | ').map((pattern, index) => {
+    const first = matras.length;
+    const sign = signs[index];
+    const words = pattern.split(' ');
+    words.forEach((bol, beat) => matras.push({ bol, sign: beat === 0 ? sign : '' }));
+    return { first, length: words.length, sign };
+  });
+  return { ...taal, beats: matras, vibhags };
+});
+
+const pitches = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const defaults = { taal: 0, tempo: 90, rate: 1, pitch: 1, cents: 0, drone: false, volume: 72, tanpuraVol: 60, raga: -1, string: 'Pa', countIn: false };
+const storageKey = 'taal-saathi-settings-v2';
+let savedInMemory = '';
+
+function readSettings() {
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem(storageKey) || savedInMemory || '{}') || {};
+  } catch {
+    data = JSON.parse(savedInMemory || '{}');
+  }
+  const bounded = (key, min, max) => Number.isInteger(data[key]) && data[key] >= min && data[key] <= max;
+  return {
+    taal: bounded('taal', 0, taals.length - 1) ? data.taal : defaults.taal,
+    tempo: bounded('tempo', 30, 300) ? data.tempo : defaults.tempo,
+    rate: [1, 2, 4].includes(data.rate) ? data.rate : defaults.rate,
+    pitch: bounded('pitch', 0, pitches.length - 1) ? data.pitch : defaults.pitch,
+    drone: typeof data.drone === 'boolean' ? data.drone : defaults.drone,
+    volume: bounded('volume', 0, 100) ? data.volume : defaults.volume,
+    cents: bounded('cents', -50, 50) ? data.cents : defaults.cents,
+    tanpuraVol: bounded('tanpuraVol', 0, 100) ? data.tanpuraVol : defaults.tanpuraVol,
+    raga: bounded('raga', -1, ragas.length - 1) ? data.raga : defaults.raga,
+    string: tanpuraStrings.some(item => item.id === data.string) ? data.string : defaults.string,
+    countIn: typeof data.countIn === 'boolean' ? data.countIn : defaults.countIn,
+    accents: data.accents && typeof data.accents === 'object' && !Array.isArray(data.accents)
+      ? Object.fromEntries(Object.entries(data.accents).filter(([, list]) => Array.isArray(list) && list.every(value => [0, 1, 2].includes(value))))
+      : {},
+    presets: Array.isArray(data.presets) ? data.presets.filter(item => item && typeof item.name === 'string' &&
+      Number.isInteger(item.taal) && item.taal >= 0 && item.taal < taals.length && Number.isInteger(item.pitch) &&
+      item.pitch >= 0 && item.pitch < 12 && Number.isInteger(item.tempo)).slice(0, 20) : []
+  };
+}
+
+const settings = readSettings();
+
+function saveSettings() {
+  savedInMemory = JSON.stringify(settings);
+  try { localStorage.setItem(storageKey, savedInMemory); } catch { /* Settings stay in memory. */ }
+}
+
+const $ = id => document.getElementById(id);
+const controls = {
+  taal: $('taalPicker'), tempo: $('tempo'), pitch: $('pitch'), drone: $('drone'),
+  volume: $('volume'), transport: $('transport'), rate: Array.from($('laykari').querySelectorAll('button')),
+  raga: $('ragaPicker'), string: $('tanpuraString'), cents: $('cents'), tanpuraVol: $('tanpuraVol'), countIn: $('countIn')
+};
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const scale = value => String(value).padStart(2, '0');
+const isTali = beat => Boolean(beat.sign && beat.sign !== '0');
+const signed = ms => ms === 0 ? '0 ms' : (ms > 0 ? '+' : '−') + Math.abs(ms) + ' ms';
+const gestureFor = (beat, index) => index === 0
+  ? 'SAM · ' + (isTali(beat) ? 'CLAP' : 'WAVE')
+  : (isTali(beat) ? 'TALI · CLAP' : beat.sign === '0' ? 'KHALI · WAVE' : 'KEEP THE PULSE');
+const laykariBols = (taal, index, rate) => Array.from({ length: rate }, (_, offset) =>
+  taal.beats[(index * rate + offset) % taal.matras].bol);
+
+function svg(tag, attributes, label) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [attr, value] of Object.entries(attributes)) node.setAttribute(attr, value);
+  if (label !== undefined) node.textContent = label;
+  return node;
+}
+
+function point(radius, phase) {
+  const theta = Math.PI * 2 * phase;
+  return [240 + radius * Math.sin(theta), 240 - radius * Math.cos(theta)];
+}
+
+let shownTaal = -1;
+let shownBeat = -1;
+let shownCycle = -1;
+let shownRate = -1;
+let matraNodes = [];
+let nextFlash = -Infinity;
+
+function drawCycle(taalIndex) {
+  const taal = taals[taalIndex];
+  shownTaal = taalIndex;
+  shownBeat = -1;
+  shownCycle = -1;
+  shownRate = -1;
+  $('taalName').textContent = taal.name;
+  $('cycleMeta').textContent = taal.matras + ' matras · ' + taal.vibhags.length + ' vibhags';
+  $('cycleTitle').textContent = taal.name + ' cycle';
+  $('cycleDescription').textContent = 'Starts at the top and moves clockwise. ' + taal.beats.map((beat, index) =>
+    (index + 1) + ' ' + beat.bol + (index === 0 ? (isTali(beat) ? ', sam clap' : ', sam wave') :
+      (beat.sign === '0' ? ', wave' : isTali(beat) ? ', clap ' + beat.sign : ''))).join('; ') + '.';
+
+  const arcs = taal.vibhags.flatMap((group, index) => {
+    const left = (group.first - .40) / taal.matras;
+    const right = (group.first + group.length - .59) / taal.matras;
+    const [x1, y1] = point(174, left);
+    const [x2, y2] = point(174, right);
+    const [x3, y3] = point(158, (group.first - .495) / taal.matras);
+    const [x4, y4] = point(181, (group.first - .495) / taal.matras);
+    const color = group.sign === '0' ? '#aa9ad6' : ['#f1b976', '#cc916f', '#d3a36e'][index % 3];
+    return [
+      svg('path', { d: 'M' + x1 + ' ' + y1 + ' A174 174 0 0 1 ' + x2 + ' ' + y2, class: 'vibhag', stroke: color }),
+      svg('path', { d: 'M' + x3 + ' ' + y3 + ' L' + x4 + ' ' + y4, class: 'boundary' })
+    ];
+  });
+  $('vibhagArcs').replaceChildren(...arcs);
+
+  matraNodes = taal.beats.map(({ bol, sign }, index) => {
+    const phase = index / taal.matras;
+    const [nodeX, nodeY] = point(158, phase);
+    const [indexX, indexY] = point(141, phase);
+    const [labelX, labelY] = point(198, phase);
+    const group = svg('g', { class: 'matra', tabindex: 0, role: 'button', 'aria-label': 'Matra ' + (index + 1) + ', ' + bol + '. Change accent.' });
+    group.addEventListener('click', () => cycleAccent(index));
+    group.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); cycleAccent(index); } });
+    const nodeType = sign === 'X' ? 'sam' : sign === '0' ? 'khali' : sign ? 'tali' : 'dot';
+    group.append(
+      svg('title', {}, 'Matra ' + (index + 1) + ' · ' + bol),
+      svg('circle', { cx: nodeX, cy: nodeY, r: 12, class: 'node-halo' }),
+      svg('circle', { cx: nodeX, cy: nodeY, r: sign ? 8.3 : 3.2, class: 'node-' + nodeType }),
+      svg('text', { x: indexX, y: indexY + 3, class: 'matra-index' }, index + 1),
+      svg('text', { x: labelX, y: labelY - 2, class: 'bol', 'text-anchor': 'middle' }, bol),
+      svg('text', { x: labelX, y: labelY + 13, class: 'bol-dev', 'text-anchor': 'middle', lang: 'hi' }, bols[bol])
+    );
+    if (isTali({ sign })) group.append(svg('text', {
+      x: nodeX, y: nodeY + 3, class: 'node-sign' + (sign === 'X' ? ' dark' : ''), 'text-anchor': 'middle'
+    }, sign));
+    return group;
+  });
+  $('matraNodes').replaceChildren(...matraNodes);
+  paintAccents();
+}
+
+function showBeat(taalIndex, index, cycle, phase, flash, rate = settings.rate) {
+  if (shownTaal !== taalIndex) drawCycle(taalIndex);
+  const taal = taals[taalIndex];
+  if (shownBeat !== index || shownRate !== rate) {
+    if (shownBeat !== -1) matraNodes[shownBeat].classList.remove('is-current');
+    matraNodes[index].classList.add('is-current');
+    const matraBols = laykariBols(taal, index, rate);
+    const bol = matraBols.join(' ');
+    const dev = matraBols.map(word => bols[word]).join(' ');
+    $('matraCaption').textContent = 'MATRA ' + scale(index + 1) + ' / ' + scale(taal.matras);
+    $('centerBol').textContent = bol;
+    $('centerBol').style.fontSize = bol.length > 16 ? '26px' : bol.length > 11 ? '32px' : bol.length > 7 ? '40px' : bol.length > 4 ? '48px' : '';
+    $('centerDev').textContent = dev;
+    $('centerDev').style.fontSize = dev.length > 12 ? '20px' : dev.length > 8 ? '24px' : '';
+    $('gesture').textContent = gestureFor(taal.beats[index], index);
+    shownBeat = index;
+    shownRate = rate;
+  }
+  if (cycle !== shownCycle) {
+    $('cycleNumber').textContent = 'CYCLE ' + scale(cycle + 1);
+    shownCycle = cycle;
+  }
+  const [x, y] = point(130, (index + (motion.matches ? 0 : phase)) / taal.matras);
+  $('playhead').setAttribute('cx', x);
+  $('playhead').setAttribute('cy', y);
+  const ring = $('samFlash');
+  if (flash && !ring.classList.contains('flash')) ring.classList.add('flash');
+  if (!flash) ring.classList.remove('flash');
+}
+
+function showIdle() {
+  showBeat(settings.taal, 0, 0, 0, false, settings.rate);
+}
+
+const scoreFlashTimers = new WeakMap();
+function flashMatra(index, tone) {
+  const node = matraNodes[index];
+  if (!node) return;
+  const classes = ['score-good', 'score-timing', 'score-bad'];
+  node.classList.remove(...classes);
+  node.classList.add('score-' + tone);
+  clearTimeout(scoreFlashTimers.get(node));
+  scoreFlashTimers.set(node, setTimeout(() => node.classList.remove(...classes), 300));
+}
+
+// Score each clap against the nearest hand matra on the audio clock.
+const onWindow = .060;
+const clapWindow = .150;
+const timingEpsilon = 1e-8;
+let score;
+const slots = Array.from({ length: 16 }, () => document.createElement('li'));
+$('timingStrip').append(...slots);
+
+function resetScore(trackStart = 0, first = trackStart, firstCycle = 0) {
+  score = {
+    trackStart, first, next: first, firstCycle, started: false,
+    hit: new Set(), errors: new Set(), total: 0, on: 0, streak: 0, offsets: []
+  };
+  setFeedback('Ready', playing ? 'Listening… clap on the next tali.' : pausedAt === null ? 'Start playback to practise.' : 'Resume playback to keep practising.');
+  drawScore();
+  drawStrip();
+}
+
+function setFeedback(label, detail, tone = '') {
+  $('feedbackValue').textContent = label;
+  $('feedbackValue').dataset.tone = tone;
+  $('feedbackDetail').textContent = detail;
+}
+
+function drawScore() {
+  const accuracy = score.total ? Math.round(100 * score.on / score.total) + '%' : '—';
+  $('accuracy').textContent = accuracy;
+  $('liveAccuracy').textContent = accuracy;
+  $('streak').textContent = score.streak;
+  $('liveStreak').textContent = score.streak;
+}
+
+function drawStrip() {
+  slots.forEach((slot, index) => {
+    const sample = score.offsets[index];
+    slot.replaceChildren();
+    if (!sample) {
+      slot.setAttribute('aria-hidden', 'true');
+      slot.removeAttribute('title');
+      slot.removeAttribute('aria-label');
+      return;
+    }
+    const bar = document.createElement('i');
+    const level = Math.max(-150, Math.min(150, sample.ms)) / 150 * 48;
+    bar.style.setProperty('--bottom', (level < 0 ? 50 + level : 50) + '%');
+    bar.style.setProperty('--length', Math.max(5, Math.abs(level)) + '%');
+    bar.dataset.tone = sample.tone;
+    slot.removeAttribute('aria-hidden');
+    slot.title = signed(sample.ms);
+    slot.setAttribute('aria-label', signed(sample.ms));
+    slot.append(bar);
+  });
+  const n = score.offsets.length;
+  const mean = n ? Math.round(score.offsets.reduce((sum, sample) => sum + sample.ms, 0) / n) : 0;
+  const tendency = !n ? 'Your timing average will appear here.' :
+    mean === 0 ? 'Your claps average right on the beat.' :
+      'You ' + (mean < 0 ? 'rush' : 'lag') + ' by ' + Math.abs(mean) + ' ms on average.';
+  $('tendency').textContent = tendency;
+  $('liveTendency').textContent = tendency;
+}
+
+function addAttempt(ms, tone) {
+  score.offsets.push({ ms, tone });
+  if (score.offsets.length > 16) score.offsets.shift();
+  drawStrip();
+}
+
+function syncScore(event) {
+  if (event.segment.taalStart > score.trackStart) resetScore(event.segment.taalStart);
+}
+
+function closeScoring(now) {
+  if (!score.started) return;
+  let changed = false;
+  while (true) {
+    const event = eventAt(score.next);
+    if (event.segment.taalStart !== score.trackStart) break;
+    const half = (eventAt(score.next + 1).time - event.time) / 2;
+    const last = event.index === event.taal.matras - 1;
+    const deadline = event.time + (last ? half : Math.min(half, clapWindow));
+    if (now <= deadline + timingEpsilon) break;
+    if (isTali(event.beat) && !score.hit.has(event.ordinal)) {
+      score.total++;
+      score.errors.add(event.cycle);
+      setFeedback('Missed', 'Matra ' + (event.index + 1) + ' · ' + event.beat.bol, 'bad');
+      flashMatra(event.index, 'bad');
+      changed = true;
+    }
+    score.hit.delete(event.ordinal);
+    if (last) {
+      if (event.cycle >= score.firstCycle) score.streak = score.errors.has(event.cycle) ? 0 : score.streak + 1;
+      score.errors.delete(event.cycle);
+      changed = true;
+    }
+    score.next++;
+  }
+  if (changed) drawScore();
+}
+
+function takeClap() {
+  if (!playing) {
+    setFeedback('Ready', pausedAt === null ? 'Start playback to practise.' : 'Resume playback to keep practising.');
+    return;
+  }
+  const now = audio.currentTime;
+  const event = nearestEvent(now);
+  if (event.segment.taalStart < score.trackStart || event.ordinal < score.first) return;
+  syncScore(event);
+  const startsScoring = !score.started;
+  if (startsScoring) {
+    score.started = true;
+    score.trackStart = event.segment.taalStart;
+    score.first = event.ordinal;
+    score.next = event.ordinal;
+    score.firstCycle = event.cycle;
+  } else {
+    closeScoring(now);
+  }
+  const delta = now - event.time;
+  const ms = Math.round(delta * 1000);
+  const magnitude = Math.abs(delta);
+  let tone = 'bad';
+  let label;
+
+  if (!isTali(event.beat)) {
+    label = 'Wave here';
+  } else if (magnitude > clapWindow + timingEpsilon) {
+    label = delta < 0 ? 'Too early' : 'Too late';
+  } else if (score.hit.has(event.ordinal)) {
+    label = 'Already clapped';
+  } else {
+    score.hit.add(event.ordinal);
+    if (magnitude <= onWindow + timingEpsilon) {
+      label = 'On';
+      tone = 'good';
+      score.on++;
+    } else {
+      label = delta < 0 ? 'Early' : 'Late';
+      tone = 'timing';
+    }
+  }
+
+  score.total++;
+  if (tone !== 'good') score.errors.add(event.cycle);
+  addAttempt(ms, tone);
+  setFeedback(label, signed(ms) + ' · Matra ' + (event.index + 1) + ' · ' + event.beat.bol, tone);
+  flashMatra(event.index, tone);
+  if (startsScoring) score.next = event.ordinal + 1;
+  drawScore();
+}
+
+// A segment anchors its first matra to an absolute AudioContext time.
+const scheduleAhead = .120;
+const scheduleEvery = 25;
+const subdivisions = { DhaGe: ['Dha', 'Ge'], TiRaKiTa: ['Ti', 'Ra', 'Ki', 'Ta'], KiTa: ['Ki', 'Ta'], TiTa: ['Ti', 'Ta'], KaTa: ['Ka', 'Ta'], GaDi: ['Ga', 'Di'], GeNa: ['Ge', 'Na'], '-Dha': ['-', 'Dha'], '-Ta': ['-', 'Ta'] };
+const dampedGroups = ['TiRaKiTa', 'KiTa', 'TiTa', 'KaTa'];
+let countInUntil = 0;
+let audio;
+let master;
+let droneGain;
+let noiseBuffer;
+let playing = false;
+let starting = false;
+let pausedAt = null;
+let resumeAt = 0;
+let timeline = [];
+let nextBeat = 0;
+let nextStroke = 0;
+let nextDrone = Infinity;
+let droneString = 0;
+let timer = 0;
+let frame = 0;
+let lastVisual = -1;
+let audioError = '';
+const sources = new Set();
+
+function eventAt(ordinal) {
+  const segment = timeline.findLast(item => item.first <= ordinal) || timeline[0];
+  const taal = taals[segment.taal];
+  const relative = ordinal - segment.taalStart;
+  const index = relative % taal.matras;
+  return {
+    ordinal, segment, taal, index, beat: taal.beats[index],
+    cycle: Math.floor(relative / taal.matras),
+    time: segment.start + (ordinal - segment.first) * segment.duration
+  };
+}
+
+function positionAt(time) {
+  if (time < timeline[0].start) return { ordinal: -1, phase: 0 };
+  const segment = timeline.findLast(item => item.start <= time);
+  const beats = (time - segment.start) / segment.duration;
+  const whole = Math.floor(beats + 1e-9);
+  return { ordinal: segment.first + whole, phase: Math.max(0, beats - whole) };
+}
+
+function nearestEvent(time) {
+  const { ordinal } = positionAt(time);
+  if (ordinal < 0) return eventAt(0);
+  const current = eventAt(ordinal);
+  const next = eventAt(ordinal + 1);
+  return time - current.time < next.time - time - timingEpsilon ? current : next;
+}
+
+function segmentAt(first, start, taalStart) {
+  return { first, start, taalStart, taal: settings.taal, duration: 60 / settings.tempo, rate: settings.rate, pitch: settings.pitch, cents: settings.cents };
+}
+
+function queueSettings() {
+  if (!timeline.length) return;
+  const now = playing ? Math.max(audio.currentTime, resumeAt) : pausedAt;
+  const next = positionAt(now + (playing ? .012 : 0)).ordinal + 1;
+  const boundary = eventAt(next).time;
+  const previous = next > 0 ? eventAt(next - 1).segment : null;
+  const taalStart = previous?.taal === settings.taal ? previous.taalStart : next;
+  timeline = timeline.filter(segment => segment.first < next);
+  timeline.push(segmentAt(next, boundary, taalStart));
+
+  if (playing) {
+    cancelSources(boundary, 'tabla');
+    if (nextBeat >= next) {
+      nextBeat = next;
+      nextStroke = 0;
+    }
+    schedule();
+  }
+  updateTransport();
+}
+
+function noteFrequency(index) {
+  return 261.625565 * 2 ** (index / 12);
+}
+
+function initializeAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) throw new Error('Web Audio unavailable');
+  audio = new Audio();
+  master = audio.createGain();
+  master.gain.value = settings.volume / 100 * .74;
+  const compressor = audio.createDynamicsCompressor();
+  compressor.threshold.value = -13;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 5;
+  master.connect(compressor).connect(audio.destination);
+  droneGain = audio.createGain();
+  droneGain.gain.value = 0;
+  const wash = audio.createBiquadFilter();
+  wash.type = 'lowpass';
+  wash.frequency.value = 1090;
+  wash.Q.value = .35;
+  droneGain.connect(wash).connect(master);
+
+  noiseBuffer = audio.createBuffer(1, Math.round(audio.sampleRate * .09), audio.sampleRate);
+  const noise = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < noise.length; i++) noise[i] = Math.random() * 2 - 1;
+}
+
+function voice(source, chain, target, when, attack, decay, level, kind) {
+  const envelope = audio.createGain();
+  envelope.gain.setValueAtTime(.0001, when);
+  envelope.gain.linearRampToValueAtTime(level, when + attack);
+  envelope.gain.exponentialRampToValueAtTime(.0001, when + decay);
+  source.connect(chain || envelope);
+  if (chain) chain.connect(envelope);
+  envelope.connect(target);
+  const entry = { source, when, kind };
+  sources.add(entry);
+  source.onended = () => {
+    source.disconnect();
+    if (chain) chain.disconnect();
+    envelope.disconnect();
+    sources.delete(entry);
+  };
+  source.start(when);
+  source.stop(when + decay + .004);
+}
+
+function tone(when, hz, type, level, attack, decay, glide = hz, kind = 'tabla') {
+  const oscillator = audio.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(hz, when);
+  if (glide !== hz) oscillator.frequency.exponentialRampToValueAtTime(glide, when + .28);
+  voice(oscillator, null, kind === 'tabla' ? master : droneGain, when, attack, decay, level, kind);
+}
+
+function noise(when, hz, type, level, decay) {
+  const burst = audio.createBufferSource();
+  burst.buffer = noiseBuffer;
+  const filter = audio.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = hz;
+  filter.Q.value = .65;
+  voice(burst, filter, master, when, .001, decay, level, 'tabla');
+}
+
+function strike(bol, when, sa, accent, damped) {
+  if (bol === '-') return;
+  if (bol.startsWith('Dh') || bol === 'Ge') {
+    tone(when, 110, 'sine', .56 * accent, .008, .50, 70);
+  }
+  const treble = ({ Dha: 'Na', Dhin: 'Tin', Dhi: 'Ti' })[bol] || bol;
+  if (treble === 'Ge') return;
+  if (treble === 'Ka' || treble === 'Kat') {
+    noise(when, 470, 'lowpass', .47 * accent, .066);
+    return;
+  }
+  if (damped || ['Ti', 'Ra', 'Ki'].includes(treble)) {
+    const shade = treble === 'Ra' ? .89 : treble === 'Ki' ? 1.18 : 1;
+    tone(when, sa * shade, 'triangle', .23 * accent, .002, .041);
+    noise(when, 1520 * shade, 'bandpass', .27 * accent, .028);
+    return;
+  }
+  const open = treble === 'Tin' || treble === 'Tu';
+  tone(when, sa, 'sine', (open ? .43 : .32) * accent, .004, open ? .43 : .235);
+  tone(when, sa * (open ? 2.02 : 2.71), 'sine', (open ? .12 : .17) * accent, .002, open ? .18 : .089);
+  noise(when, open ? 2200 : 3250, 'bandpass', (open ? .14 : .27) * accent, .034);
+}
+
+
+function cancelSources(from, kind) {
+  for (const item of sources) {
+    if (item.when + 1e-7 >= from && (!kind || kind === item.kind)) {
+      item.source.stop(item.when > audio.currentTime ? audio.currentTime : audio.currentTime + .008);
+      sources.delete(item);
+    }
+  }
+}
+
+// ---- Real tabla samples (Naad, MIT): two tuned sets, pitch-shifted to the chosen Sa ----
+const sampleLevels = { dha: 1, dhin: 1, dhi: .9, dhun: 1, na: .82, ta: .82, tin: .82, tun: .9, ti: .5, ke: .55, ge: .95, ga: .95 };
+const samplePools = { ta: ['ta', 'na'] };
+const sampleBank = { status: 'idle', raw: null, buffers: {}, last: {} };
+const samplesReady = (async () => {
+  try {
+    const response = await fetch('samples/samples.json', { cache: 'force-cache' });
+    if (!response.ok) throw new Error('No samples');
+    const meta = await response.json();
+    const entries = Object.entries(meta).flatMap(([name, takes]) => takes.map(take => ({ name, take })));
+    const files = await Promise.all(entries.map(async ({ name, take }) => {
+      const data = await fetch('samples/' + take.file, { cache: 'force-cache' }).then(r => {
+        if (!r.ok) throw new Error(take.file);
+        return r.arrayBuffer();
+      });
+      return { name, take, data };
+    }));
+    sampleBank.raw = files;
+    sampleBank.status = 'fetched';
+  } catch {
+    sampleBank.status = 'failed';
+  }
+})();
+
+async function decodeSamples() {
+  await samplesReady;
+  if (sampleBank.status !== 'fetched' || !audio) return;
+  sampleBank.status = 'decoding';
+  try {
+    const decoded = await Promise.all(sampleBank.raw.map(({ name, take, data }) => new Promise((resolve, reject) =>
+      audio.decodeAudioData(data.slice(0), buffer => resolve({ name, take, buffer }), reject))));
+    for (const { name, take, buffer } of decoded) (sampleBank.buffers[name] ||= []).push({ ...take, buffer });
+    sampleBank.status = 'ready';
+  } catch {
+    sampleBank.status = 'failed';
+  }
+}
+
+function sampleName(word, damped) {
+  if (word === '-') return null;
+  if (damped && word === 'Ta') return 'ti';
+  return ({ Dha: 'dha', Dhin: 'dhin', Din: 'dhin', Dhi: 'dhi', Di: 'dhi', Na: 'na', Ta: 'ta', Tin: 'tin', Tu: 'tun',
+    Ge: 'ge', Ga: 'ga', Ka: 'ke', Kat: 'ke', Ki: 'ke', Ti: 'ti', Ra: 'ti' })[word] || null;
+}
+
+function playSample(word, when, sa, accent, damped) {
+  if (sampleBank.status !== 'ready') return false;
+  const name = sampleName(word, damped);
+  if (!name) return true;
+  const pool = (samplePools[name] || [name]).flatMap(key => sampleBank.buffers[key] || []);
+  if (!pool.length) return false;
+  let take = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && take === sampleBank.last[name]) take = pool[(pool.indexOf(take) + 1) % pool.length];
+  sampleBank.last[name] = take;
+  const source = audio.createBufferSource();
+  source.buffer = take.buffer;
+  let rate = 1;
+  if (take.f0) {
+    rate = sa / take.f0;
+    while (rate > 1.42) rate /= 2;
+    while (rate < .71) rate *= 2;
+  }
+  source.playbackRate.value = rate * (1 + (Math.random() - .5) * .004);
+  const gain = audio.createGain();
+  const level = (sampleLevels[name] || .8) * Math.min(3.2, .3 / Math.max(.03, take.rms));
+  gain.gain.value = level * accent * (.94 + Math.random() * .1);
+  source.connect(gain).connect(master);
+  const entry = { source, when, kind: 'tabla' };
+  sources.add(entry);
+  source.onended = () => { source.disconnect(); gain.disconnect(); sources.delete(entry); };
+  source.start(when);
+  return true;
+}
+
+function tick(when, strong) {
+  tone(when, strong ? 1568 : 1175, 'sine', strong ? .16 : .09, .001, .06);
+}
+
+// ---- Tanpura: plucked strings with a slow jawari bloom ----
+function saHz(pitch = settings.pitch, cents = settings.cents) {
+  return noteFrequency(pitch) * 2 ** (cents / 1200);
+}
+function tanpuraString() {
+  return tanpuraStrings.find(item => item.id === settings.string) || tanpuraStrings[0];
+}
+function pluck(when, index, sa) {
+  const middle = sa / 2;
+  const hz = [middle * tanpuraString().ratio, middle, middle, middle / 2][index];
+  const level = index === 3 ? .085 : .07;
+  for (const [mult, detune, share] of [[1, 0, 1], [1, 3.5, .55]]) {
+    const oscillator = audio.createOscillator();
+    oscillator.type = 'sawtooth';
+    oscillator.frequency.setValueAtTime(hz * mult, when);
+    oscillator.detune.value = detune;
+    const filter = audio.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.Q.value = 2.4;
+    filter.frequency.setValueAtTime(hz * 3, when);
+    filter.frequency.linearRampToValueAtTime(hz * 11, when + .55);
+    filter.frequency.exponentialRampToValueAtTime(hz * 4, when + 3);
+    voice(oscillator, filter, droneGain, when, .012, 3.4, level * share, 'drone');
+  }
+}
+const pluckGaps = [.6, .6, .6, 1.05];
+
+// ---- Laya journey: tempo steps land on sam ----
+const journey = { active: false, from: 0, done: 0 };
+function journeyStatus(text) { $('journeyStatus').textContent = text; }
+function startJourney() {
+  const target = clampInt($('journeyTarget').value, 30, 300, 160);
+  const cycles = clampInt($('journeyCycles').value, 1, 64, 8);
+  $('journeyTarget').value = target;
+  $('journeyCycles').value = cycles;
+  Object.assign(journey, { active: true, from: settings.tempo, target, cycles, done: 0 });
+  $('journeyToggle').textContent = 'Stop';
+  journeyStatus('From ' + settings.tempo + ' to ' + target + ' BPM over ' + cycles + ' cycles. Next step on sam.');
+  if (!playing) toggleTransport();
+}
+function stopJourney(message) {
+  journey.active = false;
+  $('journeyToggle').textContent = 'Start';
+  journeyStatus(message || 'Tempo rises step by step, always changing on sam.');
+}
+function journeyStep() {
+  if (!journey.active) return;
+  journey.done++;
+  const progress = Math.min(1, journey.done / journey.cycles);
+  setTempo(Math.round(journey.from + (journey.target - journey.from) * progress));
+  if (progress >= 1) stopJourney('Arrived at ' + journey.target + ' BPM.');
+  else journeyStatus('Cycle ' + journey.done + ' of ' + journey.cycles + ' · ' + settings.tempo + ' BPM · heading to ' + journey.target + '.');
+}
+function clampInt(value, min, max, fallback) {
+  const number = Math.round(Number(value));
+  return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
+}
+
+// ---- Accents: tap a matra to emphasise or soften it ----
+function accentFor(taalIndex, index) {
+  const list = settings.accents[taals[taalIndex].name];
+  return list ? list[index] || 0 : 0;
+}
+function cycleAccent(index) {
+  const name = taals[settings.taal].name;
+  const list = (settings.accents[name] ||= Array(taals[settings.taal].matras).fill(0));
+  list[index] = (list[index] + 1) % 3;
+  if (list.every(value => value === 0)) delete settings.accents[name];
+  saveSettings();
+  paintAccents();
+}
+function paintAccents() {
+  matraNodes.forEach((node, index) => {
+    const value = accentFor(shownTaal, index);
+    node.classList.toggle('acc-strong', value === 1);
+    node.classList.toggle('acc-soft', value === 2);
+  });
+}
+
+// ---- Match my Sa: listen to the instrument and set Sa plus fine tuning ----
+function detectPitch(buffer, sampleRate) {
+  let rms = 0;
+  for (const value of buffer) rms += value * value;
+  if (Math.sqrt(rms / buffer.length) < .01) return null;
+  const minLag = Math.floor(sampleRate / 1000), maxLag = Math.floor(sampleRate / 65);
+  const size = buffer.length - maxLag;
+  const diff = new Float32Array(maxLag + 1);
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let sum = 0;
+    for (let i = 0; i < size; i++) { const d = buffer[i] - buffer[i + lag]; sum += d * d; }
+    diff[lag] = sum;
+  }
+  let running = 0, best = -1;
+  const norm = new Float32Array(maxLag + 1).fill(1);
+  for (let lag = minLag; lag <= maxLag; lag++) { running += diff[lag]; norm[lag] = diff[lag] * (lag - minLag + 1) / (running || 1); }
+  for (let lag = minLag + 1; lag < maxLag; lag++) {
+    if (norm[lag] < .15 && norm[lag] <= norm[lag - 1] && norm[lag] <= norm[lag + 1]) { best = lag; break; }
+  }
+  if (best < 0) return null;
+  const a = norm[best - 1], b = norm[best], c = norm[best + 1];
+  const shift = (a - c) / (2 * (a - 2 * b + c) || 1);
+  return sampleRate / (best + (Number.isFinite(shift) ? shift : 0));
+}
+async function matchSa() {
+  const status = $('matchStatus');
+  const button = $('matchSa');
+  if (!navigator.mediaDevices?.getUserMedia) { status.textContent = 'This browser cannot listen to the microphone.'; return; }
+  if (playing) toggleTransport();
+  button.disabled = true;
+  status.textContent = 'Allow the microphone, then play your Sa steadily for 3 seconds…';
+  let stream;
+  try {
+    if (!audio) initializeAudio();
+    await audio.resume();
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const input = audio.createMediaStreamSource(stream);
+    const analyser = audio.createAnalyser();
+    analyser.fftSize = 4096;
+    input.connect(analyser);
+    const frame = new Float32Array(analyser.fftSize);
+    const heard = [];
+    const until = performance.now() + 3200;
+    status.textContent = 'Listening… play Sa now.';
+    while (performance.now() < until) {
+      await new Promise(resolve => setTimeout(resolve, 70));
+      analyser.getFloatTimeDomainData(frame);
+      const hz = detectPitch(frame, audio.sampleRate);
+      if (hz && hz > 65 && hz < 1000) heard.push(hz);
+    }
+    input.disconnect();
+    if (heard.length < 6) { status.textContent = 'Could not hear a steady note. Play Sa a little louder and try again.'; return; }
+    const semis = heard.map(hz => 12 * Math.log2(hz / 261.625565)).sort((x, y) => x - y);
+    const folded = semis.map(value => ((value % 12) + 12) % 12);
+    const median = folded.sort((x, y) => x - y)[Math.floor(folded.length / 2)];
+    const nearest = Math.round(median);
+    const index = ((nearest % 12) + 12) % 12;
+    const cents = Math.max(-50, Math.min(50, Math.round((median - nearest) * 100)));
+    updateSetting('pitch', index);
+    updateSetting('cents', cents);
+    status.textContent = 'Heard ' + pitches[index] + (cents ? ' ' + (cents > 0 ? '+' : '−') + Math.abs(cents) + '¢' : '') + '. Tabla and tanpura are tuned to it.';
+  } catch {
+    status.textContent = 'Microphone not available. Check the browser permission and try again.';
+  } finally {
+    stream?.getTracks().forEach(track => track.stop());
+    button.disabled = false;
+  }
+}
+
+// ---- Keep the screen awake while playing ----
+let wakeLock = null;
+async function holdWake(on) {
+  try {
+    if (on && !wakeLock && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!on && wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (playing) holdWake(true); });
+
+// ---- Presets ----
+function renderPresets() {
+  const list = $('presetList');
+  list.replaceChildren(...settings.presets.map((preset, index) => {
+    const item = document.createElement('li');
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.textContent = preset.name;
+    load.title = taals[preset.taal].name + ' · ' + preset.tempo + ' BPM · Sa ' + pitches[preset.pitch];
+    load.addEventListener('click', () => applyPreset(preset));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'del';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Delete preset ' + preset.name);
+    remove.addEventListener('click', () => { settings.presets.splice(index, 1); saveSettings(); renderPresets(); });
+    item.append(load, remove);
+    return item;
+  }));
+  if (!settings.presets.length) {
+    const empty = document.createElement('li');
+    empty.className = 'empty';
+    empty.textContent = 'Save your usual raga, taal, tempo and Sa as one tap.';
+    list.append(empty);
+  }
+}
+function savePreset() {
+  const input = $('presetName');
+  const raga = settings.raga >= 0 ? ragas[settings.raga].name + ' · ' : '';
+  const name = (input.value.trim() || raga + taals[settings.taal].name + ' · ' + settings.tempo).slice(0, 40);
+  const { taal, tempo, rate, pitch, cents, raga: ragaIndex, string, drone } = settings;
+  settings.presets = [{ name, taal, tempo, rate, pitch, cents, raga: ragaIndex, string, drone },
+    ...settings.presets.filter(item => item.name !== name)].slice(0, 20);
+  input.value = '';
+  saveSettings();
+  renderPresets();
+}
+function applyPreset(preset) {
+  for (const key of ['taal', 'tempo', 'rate', 'pitch', 'cents', 'raga', 'string', 'drone']) {
+    if (preset[key] !== undefined) updateSetting(key, preset[key]);
+  }
+}
+
+function renderRaga() {
+  const raga = ragas[settings.raga];
+  $('ragaNotes').textContent = raga
+    ? 'Swaras: ' + raga.notes + ' · tanpura first string ' + raga.string
+    : 'Choose a raga and the tanpura tunes its first string for you.';
+}
+
+// ---- Offline app ----
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+function getStroke(event, index) {
+  const strokes = [];
+  const slotDuration = event.segment.duration / event.segment.rate;
+  for (let slot = 0; slot < event.segment.rate; slot++) {
+    const sourceBol = event.taal.beats[(event.index * event.segment.rate + slot) % event.taal.matras].bol;
+    const words = subdivisions[sourceBol] || [sourceBol];
+    words.forEach((word, wordIndex) => strokes.push({
+      word, sourceBol,
+      time: event.time + slot * slotDuration + wordIndex * slotDuration / words.length
+    }));
+  }
+  return { ...strokes[index], count: strokes.length };
+}
+
+function seekAudio(time) {
+  const { ordinal } = positionAt(time);
+  nextBeat = Math.max(0, ordinal);
+  nextStroke = 0;
+  const event = eventAt(nextBeat);
+  let stroke = getStroke(event, nextStroke);
+  while (stroke.time + 1e-7 < time) {
+    nextStroke++;
+    if (nextStroke === stroke.count) {
+      nextStroke = 0;
+      nextBeat++;
+      break;
+    }
+    stroke = getStroke(event, nextStroke);
+  }
+}
+
+function schedule() {
+  const now = audio.currentTime;
+  const until = now + scheduleAhead;
+  if (getStroke(eventAt(nextBeat), nextStroke).time < now - scheduleAhead) seekAudio(now);
+  while (true) {
+    const event = eventAt(nextBeat);
+    const stroke = getStroke(event, nextStroke);
+    if (stroke.time >= until) break;
+    if (stroke.time >= now - .004) {
+      const when = Math.max(stroke.time, now);
+      if (event.ordinal < countInUntil) {
+        if (nextStroke === 0) tick(when, event.index === 0);
+      } else if (stroke.word !== '-') {
+        const custom = accentFor(event.segment.taal, event.index);
+        const base = event.index === 0 && nextStroke === 0 ? 1.16 : nextStroke === 0 ? 1 : .79;
+        const accent = base * (custom === 1 ? (nextStroke === 0 ? 1.45 : 1.15) : custom === 2 ? .5 : 1);
+        const damped = dampedGroups.includes(stroke.sourceBol);
+        const sa = saHz(event.segment.pitch, event.segment.cents ?? 0);
+        const human = nextStroke === 0 && event.index !== 0 ? Math.random() * .004 : Math.random() * .002;
+        if (!playSample(stroke.word, when + human, sa, accent, damped)) strike(stroke.word, when, sa, accent, damped);
+      }
+    }
+    nextStroke++;
+    if (nextStroke === stroke.count) {
+      nextBeat++;
+      nextStroke = 0;
+    }
+  }
+  if (settings.drone && nextDrone < now - scheduleAhead) nextDrone = now + .03;
+  while (settings.drone && nextDrone < until) {
+    pluck(Math.max(now, nextDrone), droneString, saHz());
+    nextDrone += pluckGaps[droneString] * (.97 + Math.random() * .06);
+    droneString = (droneString + 1) % 4;
+  }
+}
+
+function setDroneLevel(on, now) {
+  droneGain.gain.cancelScheduledValues(now);
+  droneGain.gain.setTargetAtTime(on ? settings.tanpuraVol / 60 : 0, now, .025);
+}
+
+function animate() {
+  if (!playing) return;
+  const now = Math.max(audio.currentTime, resumeAt);
+  const { ordinal, phase } = positionAt(now);
+  const event = eventAt(Math.max(0, ordinal));
+  if (ordinal >= 0 && lastVisual !== ordinal) {
+    closeScoring(now);
+    syncScore(event);
+    lastVisual = ordinal;
+    if (event.index === 0 && now - event.time < .16) nextFlash = now + (motion.matches ? .13 : .58);
+    if (journey.active && event.index === event.taal.matras - 1 && ordinal >= countInUntil) journeyStep();
+    updateTransport();
+  }
+  closeScoring(now);
+  showBeat(event.segment.taal, event.index, event.cycle, phase, now < nextFlash, event.segment.rate);
+  frame = requestAnimationFrame(animate);
+}
+
+function updateTransport() {
+  controls.transport.disabled = starting;
+  $('transportLabel').textContent = starting ? 'Starting…' : playing ? 'Pause' : pausedAt === null ? 'Play' : 'Resume';
+  $('transportIcon').setAttribute('d', playing ? 'M5 4h3.5v12H5zm6.5 0H15v12h-3.5z' : 'M5 3.5 16 10 5 16.5z');
+  const position = playing ? positionAt(Math.max(audio.currentTime, resumeAt)) : null;
+  $('diagram').classList.toggle('is-playing', Boolean(position && position.ordinal >= 0));
+  const note = $('transportNote');
+  const queued = position && timeline[timeline.length - 1].taal !== eventAt(Math.max(0, position.ordinal)).segment.taal;
+  const counting = position && position.ordinal >= 0 && position.ordinal < countInUntil;
+  const message = audioError || (counting ? 'Count-in: the tabla enters on sam.' : queued ? taals[settings.taal].name + ' starts on the next matra.' :
+    playing && sampleBank.status === 'failed' ? 'Recorded tabla could not load, so the built-in synth is playing.' : '');
+  if (note.textContent !== message) note.textContent = message;
+  note.hidden = !message;
+}
+
+async function toggleTransport() {
+  if (starting) return;
+  if (playing) {
+    pausedAt = Math.max(audio.currentTime, resumeAt);
+    playing = false;
+    clearInterval(timer);
+    cancelAnimationFrame(frame);
+    const { ordinal, phase } = positionAt(pausedAt);
+    const event = eventAt(Math.max(0, ordinal));
+    showBeat(event.segment.taal, event.index, event.cycle, phase, false);
+    seekAudio(pausedAt + .001);
+    cancelSources(-Infinity);
+    setDroneLevel(false, audio.currentTime);
+    nextFlash = -Infinity;
+    holdWake(false);
+    updateTransport();
+    return;
+  }
+  audioError = '';
+  starting = true;
+  updateTransport();
+  try {
+    if (!audio) initializeAudio();
+    await audio.resume();
+    await Promise.race([decodeSamples(), new Promise(resolve => setTimeout(resolve, 4000))]);
+    const now = audio.currentTime;
+    if (pausedAt === null) {
+      countInUntil = settings.countIn ? taals[settings.taal].matras : 0;
+      resumeAt = now;
+      timeline = [segmentAt(0, now + .100, 0)];
+      nextBeat = 0;
+      nextStroke = 0;
+      lastVisual = -1;
+    } else {
+      resumeAt = now + .045;
+      const shift = resumeAt - pausedAt;
+      timeline.forEach(segment => { segment.start += shift; });
+    }
+    pausedAt = null;
+    playing = true;
+    nextDrone = now + .12;
+    droneString = 0;
+    setDroneLevel(settings.drone, now);
+    if (!score.started) setFeedback('Ready', 'Listening… clap on the next tali.');
+    schedule();
+    timer = setInterval(schedule, scheduleEvery);
+    animate();
+    holdWake(true);
+  } catch {
+    playing = false;
+    audioError = 'Audio could not start. Check your browser’s sound settings and try Play again.';
+  } finally {
+    starting = false;
+    updateTransport();
+  }
+}
+
+function renderControls() {
+  controls.taal.value = settings.taal;
+  controls.pitch.value = settings.pitch;
+  controls.tempo.value = settings.tempo;
+  controls.tempo.style.setProperty('--fill', ((settings.tempo - 30) / 270 * 100) + '%');
+  $('tempoValue').textContent = settings.tempo;
+  const laya = settings.tempo < 70 ? 'Vilambit' : settings.tempo <= 150 ? 'Madhya' : 'Drut';
+  $('laya').textContent = laya;
+  controls.tempo.setAttribute('aria-valuetext', settings.tempo + ' beats per minute, ' + laya);
+  $('slower').disabled = settings.tempo === 30;
+  $('faster').disabled = settings.tempo === 300;
+  controls.rate.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.rate) === settings.rate));
+  controls.drone.setAttribute('aria-checked', settings.drone);
+  $('droneValue').textContent = settings.drone ? 'On' : 'Off';
+  controls.volume.value = settings.volume;
+  controls.volume.style.setProperty('--fill', settings.volume + '%');
+  controls.volume.setAttribute('aria-valuetext', settings.volume + ' percent');
+  $('volumeValue').textContent = settings.volume + '%';
+  controls.raga.value = settings.raga;
+  controls.string.value = settings.string;
+  controls.cents.value = settings.cents;
+  controls.cents.style.setProperty('--fill', ((settings.cents + 50) / 100 * 100) + '%');
+  $('centsValue').textContent = (settings.cents > 0 ? '+' : settings.cents < 0 ? '−' : '') + Math.abs(settings.cents) + '¢';
+  controls.tanpuraVol.value = settings.tanpuraVol;
+  controls.tanpuraVol.style.setProperty('--fill', settings.tanpuraVol + '%');
+  $('tanpuraVolValue').textContent = settings.tanpuraVol + '%';
+  controls.countIn.setAttribute('aria-checked', settings.countIn);
+  $('countInValue').textContent = settings.countIn ? 'On' : 'Off';
+  renderRaga();
+}
+
+function updateSetting(key, value) {
+  if (settings[key] === value) return;
+  settings[key] = value;
+  if (key === 'raga' && value >= 0) settings.string = ragas[value].string;
+  saveSettings();
+  renderControls();
+
+  if (key === 'volume' && master) {
+    master.gain.setTargetAtTime(settings.volume / 100 * .74, audio.currentTime, .025);
+  }
+  if (key === 'tanpuraVol' && playing) setDroneLevel(settings.drone, audio.currentTime);
+  if (key === 'drone' && playing) {
+    const now = audio.currentTime;
+    setDroneLevel(settings.drone, now);
+    if (settings.drone) {
+      nextDrone = now + .03;
+      droneString = 0;
+      schedule();
+    } else {
+      cancelSources(now, 'drone');
+    }
+  }
+  if (key === 'taal' && !playing) {
+    pausedAt = null;
+    timeline = [];
+    showIdle();
+    resetScore();
+    updateTransport();
+  } else if (['taal', 'tempo', 'rate', 'pitch', 'cents'].includes(key)) {
+    queueSettings();
+  }
+}
+
+function setTempo(tempo) {
+  updateSetting('tempo', Math.max(30, Math.min(300, tempo)));
+}
+
+function clearPractice() {
+  if (!timeline.length) {
+    resetScore();
+    return;
+  }
+  const now = playing ? Math.max(audio.currentTime, resumeAt) : pausedAt;
+  let first = nearestEvent(now);
+  if (first.time <= now + timingEpsilon) first = eventAt(first.ordinal + 1);
+  resetScore(first.segment.taalStart, first.ordinal, first.cycle + Number(first.index !== 0));
+}
+
+function addOptions(select, labels) {
+  labels.forEach((label, index) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = label;
+    select.append(option);
+  });
+}
+
+addOptions(controls.taal, taals.map(taal => taal.name + ' · ' + taal.matras + ' matras'));
+addOptions(controls.pitch, pitches);
+{
+  const none = document.createElement('option');
+  none.value = -1;
+  none.textContent = 'Any raga (tanpura on Pa)';
+  controls.raga.append(none);
+  ragas.map((raga, index) => ({ raga, index })).sort((a, b) => a.raga.name.localeCompare(b.raga.name)).forEach(({ raga, index }) => {
+    const option = document.createElement('option');
+    option.value = index;
+    option.textContent = raga.name;
+    controls.raga.append(option);
+  });
+  tanpuraStrings.forEach(item => {
+    const option = document.createElement('option');
+    option.value = item.id;
+    option.textContent = item.label;
+    controls.string.append(option);
+  });
+}
+renderPresets();
+renderControls();
+resetScore();
+showIdle();
+updateTransport();
+
+controls.taal.addEventListener('change', () => updateSetting('taal', Number(controls.taal.value)));
+controls.tempo.addEventListener('input', () => setTempo(Number(controls.tempo.value)));
+controls.pitch.addEventListener('change', () => updateSetting('pitch', Number(controls.pitch.value)));
+controls.volume.addEventListener('input', () => updateSetting('volume', Number(controls.volume.value)));
+controls.rate.forEach(button => button.addEventListener('click', () => updateSetting('rate', Number(button.dataset.rate))));
+controls.drone.addEventListener('click', () => updateSetting('drone', !settings.drone));
+controls.transport.addEventListener('click', toggleTransport);
+$('slower').addEventListener('click', () => setTempo(settings.tempo - 1));
+$('faster').addEventListener('click', () => setTempo(settings.tempo + 1));
+$('reset').addEventListener('click', clearPractice);
+controls.raga.addEventListener('change', () => updateSetting('raga', Number(controls.raga.value)));
+controls.string.addEventListener('change', () => updateSetting('string', controls.string.value));
+controls.cents.addEventListener('input', () => updateSetting('cents', Number(controls.cents.value)));
+controls.tanpuraVol.addEventListener('input', () => updateSetting('tanpuraVol', Number(controls.tanpuraVol.value)));
+controls.countIn.addEventListener('click', () => updateSetting('countIn', !settings.countIn));
+$('matchSa').addEventListener('click', matchSa);
+$('journeyToggle').addEventListener('click', () => journey.active ? stopJourney() : startJourney());
+$('savePreset').addEventListener('click', savePreset);
+$('presetName').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); savePreset(); } });
+
+const clapPad = $('clap');
+clapPad.addEventListener('pointerdown', event => {
+  if (event.isPrimary && event.button === 0) takeClap();
+});
+clapPad.addEventListener('click', event => {
+  if (event.detail === 0 || !window.PointerEvent) takeClap();
+});
+
+const guide = $('guide');
+$('openGuide').addEventListener('click', () => {
+  guide.showModal();
+  try { $('closeGuide').focus(); } catch { /* A sandboxed preview can decline focus. */ }
+});
+$('closeGuide').addEventListener('click', () => guide.close());
+const isTextEntry = target => {
+  const control = target instanceof Element && target.closest('select, textarea, input, [contenteditable]');
+  if (!control) return false;
+  if (control.matches('select, textarea, [contenteditable]')) return true;
+  return !['button', 'checkbox', 'color', 'file', 'radio', 'range', 'reset', 'submit'].includes(control.type);
+};
+let swallowSpaceKeyup = false;
+document.addEventListener('keydown', event => {
+  const target = event.target;
+  if (!guide.open && event.code === 'Space' && !isTextEntry(target)) {
+    event.preventDefault();
+    swallowSpaceKeyup = true;
+    if (!event.repeat) takeClap();
+    return;
+  }
+  if (guide.open || event.altKey || event.ctrlKey || event.metaKey || isTextEntry(target)) return;
+  const key = event.key.toLowerCase();
+  const isRange = target instanceof Element && target.matches('input[type=range]');
+  if (key === 'p' && !event.repeat) {
+    event.preventDefault();
+    toggleTransport();
+  } else if ((key === 'arrowleft' || key === 'arrowright') && !isRange) {
+    event.preventDefault();
+    setTempo(settings.tempo + (key === 'arrowleft' ? -1 : 1));
+  } else if ((key === 'pagedown' || key === 'arrowdown') && !isRange && !event.repeat) {
+    event.preventDefault();
+    toggleTransport();
+  } else if ((key === 'pageup' || key === 'arrowup') && !isRange) {
+    event.preventDefault();
+    setTempo(settings.tempo + 5);
+  } else if (/^[1-9]$/.test(key) && !event.repeat && Number(key) <= taals.length) {
+    event.preventDefault();
+    updateSetting('taal', Number(key) - 1);
+  }
+});
+document.addEventListener('keyup', event => {
+  if (swallowSpaceKeyup && event.code === 'Space') {
+    event.preventDefault();
+    swallowSpaceKeyup = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+ "na": [
+  {
+   "file": "na-1.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.1308,
+   "src": "Na/Na01.wav"
+  },
+  {
+   "file": "na-2.mp3",
+   "kit": "B",
+   "f0": 278.6,
+   "rms": 0.1394,
+   "src": "Na/Na02.wav"
+  }
+ ],
+ "ta": [
+  {
+   "file": "ta-1.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.1296,
+   "src": "Ta/Ta01.wav"
+  }
+ ],
+ "tin": [
+  {
+   "file": "tin-1.mp3",
+   "kit": "A",
+   "f0": 261.8,
+   "rms": 0.099,
+   "src": "Tin/Tin01.wav"
+  },
+  {
+   "file": "tin-2.mp3",
+   "kit": "B",
+   "f0": 278.6,
+   "rms": 0.1321,
+   "src": "Tin/Tin07.wav"
+  }
+ ],
+ "tun": [
+  {
+   "file": "tun-1.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.2182,
+   "src": "Tun/Tun01.wav"
+  },
+  {
+   "file": "tun-2.mp3",
+   "kit": "B",
+   "f0": 275.9,
+   "rms": 0.344,
+   "src": "Tun/Tun06.wav"
+  }
+ ],
+ "dha": [
+  {
+   "file": "dha-1.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.3521,
+   "src": "Dha/Dha01.wav"
+  },
+  {
+   "file": "dha-2.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.3138,
+   "src": "Dha/Dha02.wav"
+  },
+  {
+   "file": "dha-3.mp3",
+   "kit": "B",
+   "f0": 277.2,
+   "rms": 0.3771,
+   "src": "Dha/Dha04.wav"
+  },
+  {
+   "file": "dha-4.mp3",
+   "kit": "B",
+   "f0": 277.9,
+   "rms": 0.2482,
+   "src": "Dha/Dha05.wav"
+  }
+ ],
+ "dhin": [
+  {
+   "file": "dhin-1.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.3255,
+   "src": "Dhin/Dhin01.wav"
+  },
+  {
+   "file": "dhin-2.mp3",
+   "kit": "A",
+   "f0": 262.4,
+   "rms": 0.3264,
+   "src": "Dhin/Dhin03.wav"
+  },
+  {
+   "file": "dhin-3.mp3",
+   "kit": "B",
+   "f0": 276.6,
+   "rms": 0.2065,
+   "src": "Dhin/Dhin04.wav"
+  },
+  {
+   "file": "dhin-4.mp3",
+   "kit": "B",
+   "f0": 277.9,
+   "rms": 0.3581,
+   "src": "Dhin/Dhin05.wav"
+  },
+  {
+   "file": "dhin-5.mp3",
+   "kit": "B",
+   "f0": 276.6,
+   "rms": 0.3383,
+   "src": "Dhin/Dhin06.wav"
+  }
+ ],
+ "dhi": [
+  {
+   "file": "dhi-1.mp3",
+   "kit": "A",
+   "f0": 263.8,
+   "rms": 0.1663,
+   "src": "Dhit/Dhit02.wav"
+  },
+  {
+   "file": "dhi-2.mp3",
+   "kit": "B",
+   "f0": 277.2,
+   "rms": 0.2399,
+   "src": "Dhit/Dhit05.wav"
+  }
+ ],
+ "dhun": [
+  {
+   "file": "dhun-1.mp3",
+   "kit": "A",
+   "f0": 259.1,
+   "rms": 0.2265,
+   "src": "Dhun/Dhun01.wav"
+  },
+  {
+   "file": "dhun-2.mp3",
+   "kit": "A",
+   "f0": 259.1,
+   "rms": 0.1973,
+   "src": "Dhun/Dhun03.wav"
+  },
+  {
+   "file": "dhun-3.mp3",
+   "kit": "B",
+   "f0": 277.2,
+   "rms": 0.3049,
+   "src": "Dhun/Dhun04.wav"
+  }
+ ],
+ "ti": [
+  {
+   "file": "ti-1.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.0725,
+   "src": "Ti/Ti04.wav"
+  },
+  {
+   "file": "ti-2.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.064,
+   "src": "Ti/Ti05.wav"
+  },
+  {
+   "file": "ti-3.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.0635,
+   "src": "Ti/Ti06.wav"
+  }
+ ],
+ "ke": [
+  {
+   "file": "ke-1.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.1135,
+   "src": "Ke/Ke02.wav"
+  },
+  {
+   "file": "ke-2.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.2491,
+   "src": "Ke/Ke07.wav"
+  },
+  {
+   "file": "ke-3.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.0697,
+   "src": "Ke/Ke09.wav"
+  },
+  {
+   "file": "ke-4.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.1115,
+   "src": "Ke/Ke11.wav"
+  }
+ ],
+ "ge": [
+  {
+   "file": "ge-1.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.4813,
+   "src": "Ge/Ge01.wav"
+  },
+  {
+   "file": "ge-2.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.3662,
+   "src": "Ge/Ge02.wav"
+  },
+  {
+   "file": "ge-3.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.2357,
+   "src": "Ge/Ge03.wav"
+  },
+  {
+   "file": "ge-4.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.2583,
+   "src": "Ge/Ge12.wav"
+  }
+ ],
+ "ga": [
+  {
+   "file": "ga-1.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.295,
+   "src": "Ga/Ga06.wav"
+  },
+  {
+   "file": "ga-2.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.3129,
+   "src": "Ga/Ga07.wav"
+  },
+  {
+   "file": "ga-3.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.3462,
+   "src": "Ga/Ga08.wav"
+  },
+  {
+   "file": "ga-4.mp3",
+   "kit": "N",
+   "f0": null,
+   "rms": 0.3181,
+   "src": "Ga/Ga11.wav"
+  }
+ ]
+}
